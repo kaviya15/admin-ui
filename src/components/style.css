@@ -1,0 +1,5 @@
+.issue-row { height: 56px; border-bottom: 1px solid #f0f0f0; background: #fff; }
+.issue-title { font-size: 14px; line-height: 1.2; font-weight: 600; }
+.issue-desc { font-size: 13px; color: #6c757d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.issue-time { font-size: 12px; color: #6c757d; white-space: nowrap; }
+.issue-row:hover { background: #f8f9fa; }
