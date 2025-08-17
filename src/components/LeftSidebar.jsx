@@ -1,8 +1,16 @@
 import React from "react";
 import { Nav } from "react-bootstrap";
 import { List, X } from "react-bootstrap-icons";
+import { useNavigate } from "react-router-dom";
 
-export default function LeftSidebar({ open, setOpen, onNavigate }) {
+export default function LeftSidebar({ open, setOpen }) {
+  const navigate = useNavigate();
+
+  const handleNav = (path) => {
+    navigate(path);
+    setOpen(false);
+  };
+
   return (
     <>
       {/* Top bar */}
@@ -35,7 +43,7 @@ export default function LeftSidebar({ open, setOpen, onNavigate }) {
         <span style={{ fontSize: "18px", fontWeight: "500" }}>CC Admin</span>
       </div>
 
-      {/* Slide-in drawer */}
+      {/* Drawer */}
       <div
         style={{
           position: "fixed",
@@ -51,7 +59,6 @@ export default function LeftSidebar({ open, setOpen, onNavigate }) {
           flexDirection: "column",
         }}
       >
-        {/* Drawer header */}
         <div
           style={{
             display: "flex",
@@ -78,19 +85,17 @@ export default function LeftSidebar({ open, setOpen, onNavigate }) {
           <strong>Menu</strong>
         </div>
 
-        {/* Menu items */}
         <Nav className="flex-column p-3">
-          <Nav.Link onClick={() => onNavigate("create-issue")}>
+          <Nav.Link onClick={() => handleNav("/create-issue")}>
             Create Issue
           </Nav.Link>
-          <Nav.Link onClick={() => onNavigate("issues")}>Issues</Nav.Link>
-          <Nav.Link onClick={() => onNavigate("issues")}>
+          <Nav.Link onClick={() => handleNav("/")}>Issues</Nav.Link>
+          <Nav.Link onClick={() => handleNav("/issues")}>
             Conversations
           </Nav.Link>
         </Nav>
       </div>
 
-      {/* Optional backdrop (click to close) */}
       {open && (
         <div
           onClick={() => setOpen(false)}
