@@ -1,31 +1,28 @@
+// components/layout/MainContainer.jsx
 import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import LeftSidebar from "./LeftSidebar";
-import IssueComponent from "./Issues/IssueComponent";
-import IssueComposer from "./createIssue/IssueComposer"
-
-export default function MainContainer() {
+import ProfileMenu from "./ProfileMenu";
+import { Outlet } from "react-router-dom";
+import "./style.css"
+export default function MainContainer({ onLogout }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <BrowserRouter>
-      <div className="container-fluid" style={{ overflowX: "hidden" }}>
-        <LeftSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
-        <div
-          className="row"
-          style={{
-            transition: "transform 0.3s ease-in-out",
-            transform: sidebarOpen ? "translateX(250px)" : "translateX(0)",
-          }}
-        >
-          <Routes>
-            <Route path="/" element={<IssueComponent />} />
-            <Route path="/issues/:id" element={<IssueComponent />} />
-            <Route path="/create-issue" element={<IssueComposer />} />
-          </Routes>
-        </div>
+    <div className="container-fluid" style={{ overflowX: "hidden" }}>
+      {/* Topbar */}
+   
+      {/* Sidebar + Content */}
+      <LeftSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
+      <div
+        className="row"
+        style={{
+          transition: "transform 0.3s ease-in-out",
+          transform: sidebarOpen ? "translateX(250px)" : "translateX(0)",
+        }}
+      >
+        <Outlet />
       </div>
-    </BrowserRouter>
+    </div>
   );
 }

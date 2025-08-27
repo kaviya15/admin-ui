@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import "./admin.css";
+// import "./admin.css";
 
 const API_BASE = "http://localhost:5001/api/comments";
 

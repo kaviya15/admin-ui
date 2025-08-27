@@ -1,6 +1,6 @@
 import React from "react";
 import IssueDetail from "./IssueDetail";
-import "./admin.css";
+// import "./admin.css";
 
 export default function RightPanel({ issueId }) {
   return (

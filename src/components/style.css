@@ -3,3 +3,79 @@
 .issue-desc { font-size: 13px; color: #6c757d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .issue-time { font-size: 12px; color: #6c757d; white-space: nowrap; }
 .issue-row:hover { background: #f8f9fa; }
+.profile-menu {
+  position: relative;
+  display: inline-block;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  background: #2563eb;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 8px 0;
+  min-width: 150px;
+  z-index: 10;
+}
+
+.profile-dropdown button {
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.profile-dropdown button:hover {
+  background: #f3f4f6;
+}
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;   /* ✅ prevent phantom horizontal scroll */
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;    /* ✅ not 100vw */
+  overflow-x: hidden;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-width: 0;   /* ✅ allow flex shrink */
+}
+.content {
+  flex: 1;
+  min-width: 0;   /* ✅ prevent overflow */
+}
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;  /* fixed width */
+}

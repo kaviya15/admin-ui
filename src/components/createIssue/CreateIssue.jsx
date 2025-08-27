@@ -164,7 +164,7 @@ export default function CreateIssue({ centroid, affectedArea }) {
     // media
     mediaFiles.forEach((m, i) => {
       // backend can read "media[]" as array; adjust key if your API expects something else
-      formData.append("media[]", m.file, m.name || `media_${i}`);
+      formData.append("media", m.file, m.name || `media_${i}`);
     });
 
     try {

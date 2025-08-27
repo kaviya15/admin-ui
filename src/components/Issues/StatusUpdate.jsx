@@ -7,27 +7,28 @@ import "./admin.css";
  * Props:
  * - open: boolean
  * - onClose: () => void
- * - initialStatus: "Open" | "In Progress" | "Resolved"
- * - onSubmit: ({ status, note, timestamp }) => void
- * - history?: Array<{status:string, note:string, timestamp:string}>
+ * - issueId: string (required)
+ * - adminId: string (required)
  */
-export default function StatusModal({
-  open,
-  onClose,
-  initialStatus = "Open",
-  onSubmit,
-  history = [],
-}) {
-  const [status, setStatus] = useState(initialStatus);
+export default function StatusModal({ open, onClose, issueId, adminId }) {
+  const [status, setStatus] = useState("Open");
   const [note, setNote] = useState("");
+  const [history, setHistory] = useState([]);
   const dialogRef = useRef(null);
 
+  const API_BASE = "http://localhost:5001/api/status"; // adjust to your backend URL
+
+  // Fetch history when modal opens
   useEffect(() => {
-    if (open) {
-      setStatus(initialStatus);
+    if (open && issueId) {
+      fetch(`${API_BASE}/issue/${issueId}`)
+        .then((res) => res.json())
+        .then(setHistory)
+        .catch((err) => console.error("Failed to load status history", err));
+      setStatus("Open");
       setNote("");
     }
-  }, [open, initialStatus]);
+  }, [open, issueId]);
 
   // Close on ESC
   useEffect(() => {
@@ -39,18 +40,40 @@ export default function StatusModal({
 
   if (!open) return null;
 
-  const save = () => {
+  const save = async () => {
     const trimmed = note.trim();
     if (!trimmed) {
       alert("Please add an update note.");
       return;
     }
-    onSubmit?.({
-      status,
-      note: trimmed,
-      timestamp: new Date().toISOString(),
-    });
-    onClose?.();
+
+    try {
+      // POST to backend
+      const res = await fetch(`${API_BASE}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          issueId,
+          adminId,
+          stage: status,
+          infoText: trimmed,
+        }),
+      });
+
+      if (!res.ok) throw new Error("Failed to save status");
+      const saved = await res.json();
+
+      // Refresh timeline
+      const updated = await fetch(`${API_BASE}/issue/${issueId}`).then((r) =>
+        r.json()
+      );
+      setHistory(updated);
+
+      onClose?.();
+    } catch (err) {
+      console.error(err);
+      alert("Could not save status update.");
+    }
   };
 
   const badgeClass =
@@ -113,12 +136,14 @@ export default function StatusModal({
                     <div className="timeline-dot" />
                     <div className="timeline-content">
                       <div className="d-flex justify-content-between">
-                        <span className="small fw-semibold">{h.status}</span>
+                        <span className="small fw-semibold">{h.stage}</span>
                         <small className="text-secondary">
-                          {new Date(h.timestamp).toLocaleString()}
+                          {new Date(h.createdAt).toLocaleString()}
                         </small>
                       </div>
-                      <div className="text-secondary small mt-1">{h.note}</div>
+                      <div className="text-secondary small mt-1">
+                        {h.infoText}
+                      </div>
                     </div>
                   </li>
                 ))}

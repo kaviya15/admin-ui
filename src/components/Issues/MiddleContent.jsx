@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import "./admin.css";
+// import "./admin.css";
 
 function formatWhen(iso) {
   const d = new Date(iso);
@@ -16,7 +16,7 @@ function formatWhen(iso) {
 
 export default function MiddleContent({ onSelect, selectedId }) {
   const [issues, setIssues] = useState([]);
-  const [countyId, setCountyid] = useState(9);
+  const [countyId, setCountyid] = useState(5);
   useEffect(() => {
     if (!countyId) return;
 

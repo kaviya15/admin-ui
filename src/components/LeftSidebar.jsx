@@ -2,8 +2,9 @@ import React from "react";
 import { Nav } from "react-bootstrap";
 import { List, X } from "react-bootstrap-icons";
 import { useNavigate } from "react-router-dom";
+import ProfileMenu from "./ProfileMenu";
 
-export default function LeftSidebar({ open, setOpen }) {
+export default function LeftSidebar({ open, setOpen, onLogout }) {
   const navigate = useNavigate();
 
   const handleNav = (path) => {
@@ -18,6 +19,7 @@ export default function LeftSidebar({ open, setOpen }) {
         style={{
           display: "flex",
           alignItems: "center",
+          justifyContent: "space-between", // <-- added
           padding: "10px 16px",
           borderBottom: "1px solid #ddd",
           backgroundColor: "#fff",
@@ -26,21 +28,26 @@ export default function LeftSidebar({ open, setOpen }) {
           zIndex: 1060,
         }}
       >
-        <button
-          style={{
-            background: "none",
-            border: "none",
-            padding: "4px",
-            fontSize: "20px",
-            cursor: "pointer",
-            marginRight: "10px",
-          }}
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-        >
-          <List />
-        </button>
-        <span style={{ fontSize: "18px", fontWeight: "500" }}>CC Admin</span>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <button
+            style={{
+              background: "none",
+              border: "none",
+              padding: "4px",
+              fontSize: "20px",
+              cursor: "pointer",
+              marginRight: "10px",
+            }}
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+          >
+            <List />
+          </button>
+          <span style={{ fontSize: "18px", fontWeight: "500" }}>CC Admin</span>
+        </div>
+
+        {/* Profile menu */}
+        <ProfileMenu onLogout={onLogout} />
       </div>
 
       {/* Drawer */}
@@ -86,11 +93,11 @@ export default function LeftSidebar({ open, setOpen }) {
         </div>
 
         <Nav className="flex-column p-3">
+          <Nav.Link onClick={() => handleNav("/")}>Issues</Nav.Link>
           <Nav.Link onClick={() => handleNav("/create-issue")}>
             Create Issue
           </Nav.Link>
-          <Nav.Link onClick={() => handleNav("/")}>Issues</Nav.Link>
-          <Nav.Link onClick={() => handleNav("/issues")}>
+          <Nav.Link onClick={() => handleNav("/conversations")}>
             Conversations
           </Nav.Link>
         </Nav>

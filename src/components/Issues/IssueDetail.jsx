@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import StatusModal from "./StatusUpdate";
-import "./admin.css";
+// import "./admin.css";
 import CommentSection from "./Comment";
 
 const API_BASE = "http://localhost:5001/api/message";
@@ -22,7 +22,7 @@ export default function IssueDetail({ issueId, onStatusChange }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [showModal, setShowModal] = useState(false);
-
+  const [currentAdminId, setcurrentAdminId] = useState(false);
   useEffect(() => {
     if (!issueId) return;
 
@@ -42,7 +42,7 @@ export default function IssueDetail({ issueId, onStatusChange }) {
           title: data.title || "Untitled issue",
           shortDescription: data.shortDescription || "",
           fullDescription: data.fullDescription || "",
-          coverImageUrl: data.coverImageUrl || null,
+          mediaUrls: data.mediaUrls || null,
           status: data.status || "Open",
           location_name: data.location_name || "",
           history: data.history || [],
@@ -93,13 +93,52 @@ export default function IssueDetail({ issueId, onStatusChange }) {
       </div>
 
       <div className="issue-detail__body">
-        {issue.coverImageUrl && (
-          <img
-            src={issue.coverImageUrl}
-            alt={issue.title}
-            className="issue-detail__cover"
-          />
-        )}
+        {/* {issue.mediaUrls?.length > 0 && (
+          <div id="mediaCarousel" className="carousel slide mt-3">
+            <div className="carousel-inner">
+              {issue.mediaUrls.map((url, idx) => (
+                <div
+                  className={`carousel-item ${idx === 0 ? "active" : ""}`}
+                  key={idx}
+                >
+                  {url.match(/\.(mp4|webm|ogg)$/i) ? (
+                    <video controls className="d-block w-100">
+                      <source src={url} type="video/mp4" />
+                      Your browser does not support video.
+                    </video>
+                  ) : (
+                    <img
+                      src={url}
+                      className="d-block w-100"
+                      alt={`media-${idx}`}
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+            {issue.mediaUrls.length > 1 && (
+              <>
+                <button
+                  className="carousel-control-prev"
+                  type="button"
+                  data-bs-target="#mediaCarousel"
+                  data-bs-slide="prev"
+                >
+                  <span className="carousel-control-prev-icon"></span>
+                </button>
+                <button
+                  className="carousel-control-next"
+                  type="button"
+                  data-bs-target="#mediaCarousel"
+                  data-bs-slide="next"
+                >
+                  <span className="carousel-control-next-icon"></span>
+                </button>
+              </>
+            )}
+          </div>
+        )} */}
+
         {issue.shortDescription && (
           <p className="issue-detail__short text-secondary">
             {issue.shortDescription}
@@ -111,22 +150,30 @@ export default function IssueDetail({ issueId, onStatusChange }) {
             <div className="issue-detail__content">{issue.fullDescription}</div>
           </>
         )}
+
+        {issue.mediaUrls?.length > 0 && (
+          <div className="media-grid mt-3">
+            {issue.mediaUrls.map((url, idx) => (
+              <div key={idx} className="media-item">
+                {url.match(/\.(mp4|webm|ogg)$/i) ? (
+                  <video controls className="media-thumb">
+                    <source src={url} type="video/mp4" />
+                  </video>
+                ) : (
+                  <img src={url} className="media-thumb" alt={`media-${idx}`} />
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       <StatusModal
         open={showModal}
         onClose={() => setShowModal(false)}
-        initialStatus={issue.status}
-        history={issue.history || []}
-        onSubmit={(update) => {
-          setIssue((prev) => ({
-            ...prev,
-            status: update.status,
-            history: [...(prev.history || []), update],
-            updatedAt: update.timestamp,
-          }));
-          onStatusChange?.(update.status, issue._id);
-        }}
+        issueId={issue._id}
+        adminId={"68a1a1d7d91299871b53843b" || ""} // supply from logged-in admin context/session
       />
+
       <CommentSection messageId={issue._id} />
     </div>
   );
